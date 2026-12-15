@@ -68,18 +68,18 @@ Death event has the following **topic taxonomy**
   "properties": {
     "callbackUrl": {
       "type": "string",
-      "description": "Call back url for deceased patient record",     
+      "description": "Call back url for deceased patient record"     
     },
     "deathDate": {
       "type": "string",
       "description": "Death date following the FHIR primitive date data type definition. This can be date or partial date.",
-      "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$",
-  }
+      "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+    }
   },
   "additionalProperties": false,
   "required": [
     "callbackUrl",
-    "deathDate",
+    "deathDate"
   ]
 }
 ~~~
@@ -99,14 +99,14 @@ Death event has the following **topic taxonomy**
 {
  "type": "object",
  "properties": {
- "callbackUrl": {
- "type": "string",
- "description": "Call back url for deceased patient record", 
-},
+  "callbackUrl": {
+  "type": "string",
+  "description": "Call back url for deceased patient record"
+  }
  },
  "additionalProperties": false,
  "required": [
- "callbackUrl",
+ "callbackUrl"
  ]
 }
 ~~~
