@@ -4,55 +4,36 @@ title: "Enrolment Event Technical Design"
 
 This a technical design document for the NEMS enrolment event. The target audiences are those working on enrolment publisher applications, enrolment subscriber applications, and NEMS implementation of enrolment events.
 
-## **Background**
+## **Overview**
 
 The National Enrolment Service (NES) records the relationship of a patient to their provider for a particular health service. Changes to these relationships (“events”) are of interest to organisations and systems in the health sector.
 
-## **Process view**
-
-Enrolment event process view:
-
-~~~text
-
-flowchart LR
-    A["NHI/NES Enrolment Change"] --> B("NHI Publisher")
-    B -- Enrolment Event ---> C["NEMS"]
-    C -- Enrolment Event --> D["Subscriber1 Connector"] & E["Subscriber2 Connector"] & F["Subscriber3 Connector"] 
-    subgraph x["Subscriber Process"]
-        y["Subscriber Connector"] --> W\{"Is Relevent"\} -- Yes --> z["Downstream Process"] 
-        W --"No"-->v["Discard"]
-    end
-
-~~~
 
 Enrolment events and event data:
 
-~~~text
 
+```mermaid
 classDiagram
     class Enrolment
-    <<interface>> Enrolment
+    <<event>> Enrolment
     Enrolment : enrolmentId
     Enrolment : NHI
     Enrolment : dormantNHIs[]
-    Enrolment <|.. Created
-    Enrolment <|.. Ended
-    Enrolment <|.. Updated
-    Ended:endReason
-
+    Enrolment <|.. created
+    Enrolment <|.. updated
+    Enrolment <|.. ended
+    ended:endReason
+```
+**Note:**
+~~~Text
+ An enrolment transfer should result in two enrolment events: an enrolment ended event and an enrolment created event.
 ~~~
-
-Note:
-
-- An enrolment transfer should result in two enrolment events: an enrolment end event and an enrolment new event.
-
 ## **Topic taxonomy**
 
-For enrolment events, the topic taxonomy structure follows the overall topic taxonomy structure:
+Enrolment event has the following topic taxonomy:
+`careadmin/episodeofcare/enrolment/{verb}/v1/{patient-district}/{facility-district}/{pho}/{enrolling-org}/{service-type}`
 
-service-domain/resource/event/verb/version/patient-district/facility-district/pho/enrolling-org/service-type
-
-The topic fields are elaborated in the table below (with **dark-green** for root taxonomy; **light-green** for event property)
+## **Topic fields**
 
 |**Enrolment Event Topic Field**|**Field Type**|**Value**|**Description**|
 | :-: | :-: | :-: | :-: |
@@ -71,24 +52,18 @@ The topic fields are elaborated in the table below (with **dark-green** for root
 
 |**Header**|**Key Literal**|**Description**|**Required**|**Format/Values**|**Example**|
 | :-: | :-: | :-: | :-: | :-: | :-: |
-|ID|solace-user-property-id|Message id, unique for each publisher|✅ |GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
-|Source|solace-user-property-source|Publisher URI reference|✅ |[https://uat.nes.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://nes.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://uat.nes.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://nes.digital.health.nz](https://hip.digital.health.nz/)  for prod|
-|Time|solace-user-property-time|UTC time when the message is published|✅ |YYYY-MM-DDTHH:MM:SS|2024-11-30T18:54:43Z|
-|Spec version|version|version of the CloudEvents spec|Optional|\{major\}.\{minor\}|1.0|
-|Type|solace-user-property-type|substring of the topic taxonomy including root to version|✅ |\{root\}/\{version\}|careadmin/episodeofcare/enrolment/created/1.0.0|
-|Subject|solace-user-property-subject|Enrolment ID|✅ |||
-|Content type|solace-user-property-datacontenttype or content-type for REST API|Content type of event data|✅ |application/json|application/json|
+|ID|id|Message id, unique for each publisher|✅ |GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
+|Source|source|Publisher URI reference|✅ |[https://uat.nes.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://nes.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://uat.nes.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://nes.digital.health.nz](https://hip.digital.health.nz/)  for prod|
+|Time|time|UTC time when the message is published|✅ |YYYY-MM-DDTHH:MM:SSZ|2024-11-30T18:54:43Z|
+|Type|type|substring of the topic taxonomy including root to version|✅ |\{root\}/\{version\}|careadmin/episodeofcare/enrolment/created/v1|
+|Subject|subject|Enrolment ID|✅ |Enrolment identifier|35823158|
+|Content type|datacontenttype|Content type of event data|✅ |application/json|application/json|
 
 ## Message payload
 
-## Event : Enrolment created
-
-### Payload Schema
-
+### Event : Enrolment created and Enrolment updated
 ~~~json
-
 {
-  "$schema": "https://json-schema.org/draft/2019-09/schema",
   "type": "object",
   "properties": {
     "enrolmentId": {
@@ -113,29 +88,21 @@ The topic fields are elaborated in the table below (with **dark-green** for root
     "NHI"
   ]
 }
-
 ~~~
-
-### Example
+#### Example
 
 ~~~JSON
-
 { 
     "enrolmentId": "xyz1234", 
     "NHI": "ZGT56KB", 
     "dormantNHIs": ["ZZZ0008"]
 }
-
 ~~~
 
-## Event : Enrolment ended
-
+### Event : Enrolment ended
 ### Payload Schema
-
 ~~~JSON
-
 {
-  "$schema": "https://json-schema.org/draft/2019-09/schema",
   "type": "object",
   "properties": {
     "enrolmentId": {
@@ -176,18 +143,13 @@ The topic fields are elaborated in the table below (with **dark-green** for root
     "endReason"
   ]
 }
-
 ~~~
-
-### Example
-
+#### Example
 ~~~JSON
-
 {
  "enrolmentId": "xyz1234",
  "NHI": "ZGT56KB",
  "dormantNHIs": ["ZZZ0008"],
  "endReason": "Transfer"
 }
-
 ~~~
