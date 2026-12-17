@@ -2,14 +2,15 @@
 title: "Death Event Technical Design"
 ---
 
-This a technical design document for NEMS death event. The target audiences are those working on death event publisher applications, death event subscriber applications, and NEMS implementation of death events.
+This document provides the technical design for the NEMS death event.
 
-## **Background**
+## **Overview**
 
-The NHI system process and record the patient information, including death. Death event is of interest to various stakeholders in the health sector.
+The National Health Index (NHI) system manages and maintains demographic information for people who use health and disability services in NZ, including their dates of death.
 
+The NEMS death enables subscribing systems to receive timely notifications of a person's death.
 
-Death events and event data:
+### Death events and event data
 
 ```mermaid
 ---
