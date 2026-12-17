@@ -8,7 +8,7 @@ This document provides the technical design for the NEMS death event.
 
 The National Health Index (NHI) system manages and maintains demographic information for people who use health and disability services in NZ, including their dates of death.
 
-The NEMS death enables subscribing systems to receive timely notifications of a person's death.
+The NEMS death event enables subscribing systems to receive timely notifications of a person's death.
 
 ### Death events and event data
 
