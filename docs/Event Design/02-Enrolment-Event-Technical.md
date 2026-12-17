@@ -18,10 +18,10 @@ classDiagram
     Enrolment : enrolmentId
     Enrolment : NHI
     Enrolment : dormantNHIs[]
-    Enrolment <|.. created
-    Enrolment <|.. updated
-    Enrolment <|.. ended
-    ended:endReason
+    Enrolment <|.. Created
+    Enrolment <|.. Updated
+    Enrolment <|.. Ended
+    Ended:endReason
 ```
 **Note:**
 ~~~Text
