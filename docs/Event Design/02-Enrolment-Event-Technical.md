@@ -27,13 +27,13 @@ classDiagram
 ~~~Text
  An enrolment transfer should result in two enrolment events: an enrolment ended event and an enrolment created event.
 ~~~
-## **Topic taxonomy**
+## **Topic Taxonomy**
 
 Enrolment event has the following topic taxonomy:
 
 `careadmin/episodeofcare/enrolment/{verb}/v1/{patient-district}/{facility-district}/{pho}/{enrolling-org}/{service-type}`
 
-## **Topic fields**
+## **Topic Fields**
 
 |**Topic Field**|**Field Type**|**Value**|**Description**|
 | :-: | :-: | :-: | :-: |
@@ -48,7 +48,7 @@ Enrolment event has the following topic taxonomy:
 |enrolling-org|Event Property|String value of organisation ID of the enrolment|Organisation ID of the enrolment|
 |service-type|Event Property|[“FLS”,”FLS-NF”,”LMC”,”WCTO”]|[NES Enrolment Type - HIP FHIR Common Terminology Guide v1.8.2 (digital.health.nz)](https://common-ig.hip.digital.health.nz/site/ValueSet-nes-enrolment-type-1.0.html)|
 
-## **Message header (Event metadata)**
+## **Message Header**
 
 |**Header**|**Key Literal**|**Description**|**Required**|**Format/Values**|**Example**|
 | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -59,9 +59,10 @@ Enrolment event has the following topic taxonomy:
 |Subject|subject|Enrolment ID|✅ |Enrolment identifier|35823158|
 |Content type|datacontenttype|Content type of event data|✅ |application/json|application/json|
 
-## Message payload
+## **Message Payload**
 
 ### Event : Enrolment created and Enrolment updated
+#### Payload schema
 ~~~json
 {
   "type": "object",
@@ -100,7 +101,7 @@ Enrolment event has the following topic taxonomy:
 ~~~
 
 ### Event : Enrolment ended
-### Payload Schema
+#### Payload schema
 ~~~JSON
 {
   "type": "object",
