@@ -2,15 +2,14 @@
 title: "Enrolment Event Technical Design"
 ---
 
-This a technical design document for the NEMS enrolment event. The target audiences are those working on enrolment publisher applications, enrolment subscriber applications, and NEMS implementation of enrolment events.
+This document provides the technical design for the NEMS enrolment event.
 
 ## **Overview**
 
-The National Enrolment Service (NES) records the relationship of a patient to their provider for a particular health service. Changes to these relationships (“events”) are of interest to organisations and systems in the health sector.
+The National Enrolment Service (NES) system manages and maintains information about a person's enrolment with a general practice or other health provider.
 
 
-Enrolment events and event data:
-
+### Enrolment events and event data
 
 ```mermaid
 classDiagram
@@ -31,6 +30,7 @@ classDiagram
 ## **Topic taxonomy**
 
 Enrolment event has the following topic taxonomy:
+
 `careadmin/episodeofcare/enrolment/{verb}/v1/{patient-district}/{facility-district}/{pho}/{enrolling-org}/{service-type}`
 
 ## **Topic fields**
