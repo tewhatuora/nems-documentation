@@ -27,15 +27,15 @@ classDiagram
     Death <|.. Delete  
 ```
 
-## **Topic taxonomy**
+## **Topic Taxonomy**
 
 Death event has the following **topic taxonomy**
 
 `demographics/patient/death/{verb}/{version}/{district}/{domicile}/{gp-practice}`
 
-## **Topic fields** 
+## **Topic Fields** 
 
-|**Enrolment Event Topic Field**|**Field Type**|**Value**|**Description**|
+|**Topic Field**|**Field Type**|**Value**|**Description**|
 | :-: | :-: | :-: | :-: |
 |service-domain|Root|“demographics”|Healthcare service domain|
 |resource|Root|“patient”|Aligned with FHIR EpisodeOfCare resource|
@@ -46,7 +46,7 @@ Death event has the following **topic taxonomy**
 |Domicile|Event Property|4 character district code or "null"| Domicile code, representing a person’s primary residential address. [Domicile Codes](https://fhir.org.nz/ig/base/CodeSystem-domicile-code.html) |
 |GP Practice|Event Property|8 character code or "null" (lowercase)|Organisation Id of the active GP practice of the deceased healthcare user. [Facility Codes](https://www.tewhatuora.govt.nz/our-health-system/data-and-statistics/nz-health-statistics/data-references/code-tables/common-code-tables#facility-code-table)|
 
-## **Message header**
+## **Message Header**
 
 |**Header**|**Key Literal**|**Description**|**Required**|**Format/Values**|**Example**|
 | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -58,7 +58,7 @@ Death event has the following **topic taxonomy**
 |Subject|subject|NHI number|Required|[A-Z]\{3\}([0-9]\{4\}\|([0-9]\{2\}[A-Z]\{2\}))|ZZZ0008 ZXE24NV|
 |Content type|datacontenttype|Content type of event data|Required|application/json|application/jso|
 
-## **Message payload**
+## **Message Payload**
 
 ### Event : death/new and death/update
 
