@@ -35,7 +35,7 @@ Enrolment event has the following topic taxonomy:
 
 ## **Topic fields**
 
-|**Enrolment Event Topic Field**|**Field Type**|**Value**|**Description**|
+|**Topic Field**|**Field Type**|**Value**|**Description**|
 | :-: | :-: | :-: | :-: |
 |service-domain|Root|careadmin|“careadmin” is the service domain of enrolment events|
 |resource|Root|episodeofcare|Aligned with FHIR EpsodeOfCare resource|
