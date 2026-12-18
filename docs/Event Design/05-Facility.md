@@ -4,7 +4,7 @@ title: "Facility Event Technical Design"
   
 This a technical design document for Health Identity HPI Facility NEMS events. The target audiences are those working on enrolment publisher application, enrolment subscriber applications, and NEMS implementation of HPI Facility events.  
 
-# **Background**
+## **Overview**
 Te Whatu Ora Health Identity Team maintains a register of facilities that deliver health services in the Health Provider Index system (HPI). 
 
 HPI Facilities are operated by a registered practitioner (having HPI CPN) under the umbrella of an HPI-registered Organisation (having HPI Org ID).
@@ -23,19 +23,7 @@ Pharmacies for NZePS integration
 
 GP Practices, Community Midwives and others for prescribing 
 
-# **Process view**
-Event process view:
-```mermaid
-flowchart LR
- 
-    A["HIP"] --> B("HIP Publisher")
-    B -- HIP Event ---> C["NEMS"]
-    C -- HIP Event --> D["Subscriber1 Connector"] & E["Subscriber2 Connector"] & F["Subscriber3 Connector"]
-subgraph x["Subscriber Process"]
-  end
-```
- 
-Events and event data:
+### Facility events and event data
 ```mermaid
 classDiagram
   class Facility{
@@ -52,10 +40,9 @@ classDiagram
   Facility <|.. Updated
 ```
 
-
-# **Topic taxonomy**
+## **Topic Taxonomy**
 For facility event
-|**Event Topic Field**|**Field Type**|**Value**|**Description**|
+|**Topic Field**|**Field Type**|**Value**|**Description**|
 | :-: | :-: | :-: | :- |
 |service-domain|Root|“provideridentity”|“provider identity” is the service domain of facility events|
 |resource|Root|“location”|The Location resource represents named Facilities at which an organisation provides health services [HPI Location - New Zealand HPI Implementation Guide v1.4.10](https://hpi-ig.hip-uat.digital.health.nz/StructureDefinition-HpiLocation.html) |
@@ -72,34 +59,25 @@ The topic fields are elaborated in the table below (with Dark-green for root tax
 
 
 
-# **Message header (Event metadata)**
+## **Message Header**
 
 |**Header**|**Key Literal**|**Description**|**Required**|**Format/Values**|**Example**|
 | :-: | :-: | :-: | :-: | :-: | :-: |
-|ID|solace-user-property-id|Message id, unique for each publisher|Required|GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
-|Source|solace-user-property-source|publisher URI reference|Required|[https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod|
-|Time|solace-user-property-time|UTC time when the message is published|Required|YYYY-MM-DDTHH:MM:SS|2023-11-30T18:54:43Z|
-|Spec Version|version|version of the CloudEvents spec|Optional|major.minor|1.0|
-|Type|solace-user-property-type|substring of the topic taxonomy including root to version|Required|\{root\}/\{version\}|demographics/patient/death/new/v1.0.0|
-|Subject|solace-user-property-subject|NHI number|Required|[A-Z]\{3\}([0-9]\{4\}|([0-9]\{2\}[A-Z]\{2\}))|ZZZ0008 ZXE24NV|
-|Content type|solace-user-property-datacontenttype or content-type for REST API|Content type of event data|Required|application/json|application/jso|
+|ID|id|Message id, unique for each publisher|Required|GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
+|Source|source|publisher URI reference|Required|[https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod|
+|Time|time|UTC time when the message is published|Required|YYYY-MM-DDTHH:MM:SS|2023-11-30T18:54:43Z|
+|Type|type|substring of the topic taxonomy including root to version|Required|\{root\}/\{version\}|demographics/patient/death/new/v1.0.0|
+|Subject|subject|NHI number|Required|[A-Z]\{3\}([0-9]\{4\}|([0-9]\{2\}[A-Z]\{2\}))|ZZZ0008 ZXE24NV|
+|Content type|datacontenttype|Content type of event data|Required|application/json|application/jso|
 
+## **Message payload**
 
-## Message payload
-HPI Facility ID
+### Event: Facility created, updated
 
-Dormant HPI Facility IDs
+#### Payload schema
 
-Resource version
-
-
-## Event : created
-
-**Payload Schema**
-
-~~~
+~~~JSON
 {
-    "$schema": "https://json-schema.org/draft/2019-09/schema",
     "type": "object",
     "properties": {
       "facilityID": {
@@ -126,38 +104,11 @@ Resource version
 }	
 ~~~
 
-**Example**
-
-~~~
+#### Example
+~~~JSON
 {
- "facilityID": "FZZ941-D",
- "dormantFacilityIDs": ["FZZ941-C"],
- "resourceVersion": "1.4.10"
+  "facilityID": "FZZ941-D",
+  "dormantFacilityIDs": ["FZZ941-C"],
+  "resourceVersion": "1.4.10"
 }
-~~~
-
-
-
-## Event : death/update
-
-**Payload Schema**
-
-As Above
-
-**Example**
-
-As Above
-
-
-## Event : updated
-
-**Payload Schema**
-
-~~~
-Same as above
-~~~
-
-**Example**
-~~~
-As above
 ~~~
