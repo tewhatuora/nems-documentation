@@ -2,12 +2,12 @@
 title: "Facility Event Technical Design"
 ---
   
-This document provides technical design or NEMS HPI (Health Provider Index) facility events.
+This document provides the technical design for the NEMS facility event.
 
 ## **Overview**
-Te Whatu Ora Health Identity manages and maintains information of facilities that deliver health services in the Health Provider Index (HPI).
+The Health Practitioner Index (HPI) system manages and maintains the identity, location and contact details of facilities or places where healthcare is provided.
 
-The NEMS facility event enables subscribing systems to receive timely notifications when facility information changes.
+The NEMS facility event enables subscribing systems to receive timely notifications when information about a facility changes.
 
 ### Facility events and event data
 ```mermaid
@@ -31,6 +31,8 @@ Facility event has the following topic taxonomy:
 
 `provideridentity/location/facility/{verb}/v1/{facility-type}/{managing-organisation}/{DHB}`
 
+## **Topic Fields**
+
 |**Topic Field**|**Field Type**|**Value**|**Description**|
 | :-: | :-: | :-: | :- |
 |service-domain|Root|“provideridentity”|“provider identity” is the service domain of facility events|
@@ -40,13 +42,7 @@ Facility event has the following topic taxonomy:
 |version|Root|“v1”|Starting version|
 |facility type|Event Property|alphanumeric|A coded value used to describe the type of healthcare facility (e.g. dhbhosp Public Hospital, a facility offering inpatient, outpatient and day patient services run by a DHB) [HPI Location Type - HIP FHIR Common Terminology Guide v1.9.5](https://common-ig.hip.digital.health.nz/site/ValueSet-hpi-location-type-1.0.html)|
 |managing organisation|Event Property|HPI Org ID|The HPI organisation ID of the organisation that operates the facility. [Organization Identifier](https://hpi-ig.hip.digital.health.nz/Organization-GZZ956-B.html)|
-|DHB|Event Property|HPI Org ID|The HPI organisation ID of the District Health Board in which the facility is located. [District Health Board Identifer - HL7® FHIR® New Zealand Base Implementation Guide v3.0.1](https://fhir.org.nz/ig/base/ValueSet-dhb.html)|nts, the topic taxonomy structure follows the overall topic taxonomy structure:
-
-service-domain/resource/event/verb/version/facility-type/managing-organisation/DHB
-
-The topic fields are elaborated in the table below (with Dark-green for root taxonomy; Light-green for event property)
-
-
+|DHB|Event Property|HPI Org ID|The HPI organisation ID of the District Health Board in which the facility is located. [District Health Board Identifer - HL7® FHIR® New Zealand Base Implementation Guide v3.0.1](https://fhir.org.nz/ig/base/ValueSet-dhb.html)|
 
 ## **Message Header**
 
@@ -59,7 +55,7 @@ The topic fields are elaborated in the table below (with Dark-green for root tax
 |Subject|subject|NHI number|✅|[A-Z]\{3\}([0-9]\{4\}|([0-9]\{2\}[A-Z]\{2\}))|ZZZ0008 ZXE24NV|
 |Content type|datacontenttype|Content type of event data|✅|application/json|application/jso|
 
-## **Message payload**
+## **Message Payload**
 
 ### Event: Facility created, updated
 
