@@ -2,13 +2,14 @@
 title: "Organisation Event Technical Design"
 ---
  
-This a technical design document for the HPI Organisation NEMS event. The target audiences are those working on publisher application, subscriber applications, and NEMS implementation and support of HPI events.
+This document provides the technical design for the NEMS organisation event.
 
 ## **Overview**
-Organisations are based on legal entities e.g. Company, Charitable Trust, non-registered partnership or Sole Trader. Changes to Organisations is  of interest to various stakeholders in the New Zealand health sector. The HPI Organisation NEMS event enables subscription to HPI Organisation real-time changes.
+The Health Provider Index (HPI) system manages and maintains identity and contact information about organisation's providing healthcare.
 
+The NEMS organisation event enables subscribing systems to receive timely notifications when information about a healthcare organisation has changed.
  
-Organisation event and event data:
+### Organisation event and event data
 ```mermaid
 classDiagram
   class Organisation{
@@ -24,7 +25,6 @@ classDiagram
   Organisation <|.. Created
   Organisation <|.. Updated
 ```
-
 
 ## **Topic Taxonomy**
 Organisation event has the following topic taxonomy:
@@ -46,15 +46,15 @@ Organisation event has the following topic taxonomy:
 
 |**Header**|**Key Literal**|**Description**|**Required**|**Format/Values**|**Example**|
 | :-: | :-: | :-: | :-: | :-: | :-: |
-|ID|id|Message id, unique for each publisher|Required|GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
-|Source|source|publisher URI reference|Required|[https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod|
-|Time|time|UTC time when the message is published|Required|YYYY-MM-DDTHH:MM:SS|2023-11-30T18:54:43Z|
-|Type|type|substring of the topic taxonomy including root to version|Required|\{root\}/\{version\}|demographics/patient/death/new/v1.0.0|
-|Subject|subject|NHI number|Required|[A-Z]\{3\}([0-9]\{4\}|([0-9]\{2\}[A-Z]\{2\}))|ZZZ0008 ZXE24NV|
-|Content type|datacontenttype or content-type for REST API|Content type of event data|Required|application/json|application/jso|
+|ID|id|Message id, unique for each publisher|✅|GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
+|Source|source|publisher URI reference|✅|[https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod|
+|Time|time|UTC time when the message is published|✅|YYYY-MM-DDTHH:MM:SS|2023-11-30T18:54:43Z|
+|Type|type|substring of the topic taxonomy including root to version|✅|\{root\}/\{version\}|demographics/patient/death/new/v1.0.0|
+|Subject|subject|NHI number|✅|[A-Z]\{3\}([0-9]\{4\}|([0-9]\{2\}[A-Z]\{2\}))|ZZZ0008 ZXE24NV|
+|Content type|datacontenttype|Content type of event data|✅|application/json|application/jso|
 
 ## **Message Payload**
-### Event : Organisation Event created and updated
+### Event : Organisation created and updated
 #### Payload Schema
 ~~~json
 {
