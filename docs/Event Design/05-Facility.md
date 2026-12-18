@@ -27,13 +27,16 @@ classDiagram
 ```
 
 ## **Topic Taxonomy**
-For facility event
+Facility event has the following topic taxonomy:
+
+`provideridentity/location/facility/{verb}/v1/{facility-type}/{managing-organisation}/{DHB}`
+
 |**Topic Field**|**Field Type**|**Value**|**Description**|
 | :-: | :-: | :-: | :- |
 |service-domain|Root|“provideridentity”|“provider identity” is the service domain of facility events|
 |resource|Root|“location”|The Location resource represents named Facilities at which an organisation provides health services [HPI Location - New Zealand HPI Implementation Guide v1.4.10](https://hpi-ig.hip-uat.digital.health.nz/StructureDefinition-HpiLocation.html) |
 |event category|Root|“facility”|A physical location from which health goods and/or services are provided. They are also referred to as an HPI Facility.|
-|verb|Root|created, updated|Event action, one of the values|
+|verb|Root|["created", "updated"]|Event action, one of the values|
 |version|Root|“v1”|Starting version|
 |facility type|Event Property|alphanumeric|A coded value used to describe the type of healthcare facility (e.g. dhbhosp Public Hospital, a facility offering inpatient, outpatient and day patient services run by a DHB) [HPI Location Type - HIP FHIR Common Terminology Guide v1.9.5](https://common-ig.hip.digital.health.nz/site/ValueSet-hpi-location-type-1.0.html)|
 |managing organisation|Event Property|HPI Org ID|The HPI organisation ID of the organisation that operates the facility. [Organization Identifier](https://hpi-ig.hip.digital.health.nz/Organization-GZZ956-B.html)|
