@@ -49,12 +49,12 @@ The topic fields are elaborated in the table below (with Dark-green for root tax
 
 |**Header**|**Key Literal**|**Description**|**Required**|**Format/Values**|**Example**|
 | :-: | :-: | :-: | :-: | :-: | :-: |
-|ID|id|Message id, unique for each publisher|Required|GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
-|Source|source|publisher URI reference|Required|[https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod|
-|Time|time|UTC time when the message is published|Required|YYYY-MM-DDTHH:MM:SS|2023-11-30T18:54:43Z|
-|Type|type|substring of the topic taxonomy including root to version|Required|\{root\}/\{version\}|demographics/patient/death/new/v1.0.0|
-|Subject|subject|NHI number|Required|[A-Z]\{3\}([0-9]\{4\}|([0-9]\{2\}[A-Z]\{2\}))|ZZZ0008 ZXE24NV|
-|Content type|datacontenttype|Content type of event data|Required|application/json|application/jso|
+|ID|id|Message id, unique for each publisher|✅|GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
+|Source|source|publisher URI reference|✅|[https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod|
+|Time|time|UTC time when the message is published|✅|YYYY-MM-DDTHH:MM:SS|2023-11-30T18:54:43Z|
+|Type|type|substring of the topic taxonomy including root to version|✅|\{root\}/\{version\}|demographics/patient/death/new/v1.0.0|
+|Subject|subject|NHI number|✅|[A-Z]\{3\}([0-9]\{4\}|([0-9]\{2\}[A-Z]\{2\}))|ZZZ0008 ZXE24NV|
+|Content type|datacontenttype|Content type of event data|✅|application/json|application/jso|
 
 ## **Message payload**
 
