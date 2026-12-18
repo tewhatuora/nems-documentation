@@ -8,6 +8,7 @@ This document provides the technical design for the NEMS enrolment event.
 
 The National Enrolment Service (NES) system manages and maintains information about a person's enrolment with a general practice or other health provider.
 
+The NEMS enrolment event enables subscribing systems to receive timely notifications when a persons enrolment details change.
 
 ### Enrolment events and event data
 
