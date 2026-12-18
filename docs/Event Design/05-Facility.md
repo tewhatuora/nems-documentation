@@ -13,7 +13,7 @@ The NEMS facility event enables subscribing systems to receive timely notificati
 ```mermaid
 classDiagram
   class Facility{
-  <<Interface>>
+  <<event>>
   facilityId
   dormantFacilityIDs
   resourceVersion
