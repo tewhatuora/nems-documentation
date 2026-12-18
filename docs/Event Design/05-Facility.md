@@ -2,26 +2,12 @@
 title: "Facility Event Technical Design"
 ---
   
-This a technical design document for Health Identity HPI Facility NEMS events. The target audiences are those working on enrolment publisher application, enrolment subscriber applications, and NEMS implementation of HPI Facility events.  
+This document provides technical design or NEMS HPI (Health Provider Index) facility events.
 
 ## **Overview**
-Te Whatu Ora Health Identity Team maintains a register of facilities that deliver health services in the Health Provider Index system (HPI). 
+Te Whatu Ora Health Identity manages and maintains information of facilities that deliver health services in the Health Provider Index (HPI).
 
-HPI Facilities are operated by a registered practitioner (having HPI CPN) under the umbrella of an HPI-registered Organisation (having HPI Org ID).
-
-When HPI facilities are created, or changes to HPI facilities are made with regards to their status, type, name, managing organisation, location or contact details, this information is recorded in HPI.
-
-HPI facility current state information is required by 
-
-Dependent Te Whatu Ora systems including Hospital Patient Administration Systems and DHB clinical systems. 
-
-Crown entities including Accident Compensation Corporation
-
-Hospital and private facilities (GP, Pharmacy) for HL7 messaging via Healthlink
-
-Pharmacies for NZePS integration
-
-GP Practices, Community Midwives and others for prescribing 
+The NEMS facility event enables subscribing systems to receive timely notifications when facility information changes.
 
 ### Facility events and event data
 ```mermaid
