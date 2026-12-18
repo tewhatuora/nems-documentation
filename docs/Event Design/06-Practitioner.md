@@ -2,12 +2,12 @@
 title: "Practitioner Event Technical Design"
 ---
 
-This document provides technical design for NEMS HPI practitioner event.
+This document provides the technical design for the NEMS HPI practitioner event.
 
 ## **Overview**
-The Health Identity Provider (HPI) Service manages and maintains information about practitioner.
+The Health Provider Index (HPI) system manages and maintains the identity and registration details for practitioners who have been registered in accordance with Health Practitioner Competency Assurance Act 2003.
 
-The NEMS practitioner event enables subscribing systems to receive timely notifications when a practitioner details change.
+The NEMS practitioner event enables subscribing systems to receive timely notifications when a practitioner's details change.
 
 ### Practitioner events and event data
 ```mermaid
@@ -26,9 +26,11 @@ classDiagram
   Practitioner <|.. Updated
 ```
 
-## **Topic taxonomy**
+## **Topic Taxonomy**
 Practitioner event has the following topic taxonomy:
 `provideridentity/practitioner/practitioner/{verb}/v1/{registration-authority}`
+
+## **Topic Fields**
 |**Topic Field**|**Field Type**|**Value**|**Description**|
 | :- | :- | :- | :- |
 |service-domain|Root|“provideridentity”|“provider identity” is the service domain of facility events|
@@ -42,7 +44,7 @@ Practitioner event has the following topic taxonomy:
 ## **Message Header**
 |**Header**|**Key Literal**|**Description**|**Required**|**Format/Values**|**Example**|
 | :- | :- | :- | :- | :- | :- |
-|ID|id|Message id, unique for each publisher|Required|GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
+|ID|id|Message id, unique for each publisher|✅|GUID correlation ID|987298dd-c484-462f-a15d-f18a97267959|
 |Source|source|publisher URI reference|✅|[https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod| [https://hip-uat.digital.health.nz](https://hip-uat.digital.health.nz/) for UAT and [https://hip.digital.health.nz](https://hip.digital.health.nz/)  for prod|
 |Time|time|UTC time when the message is published|✅|YYYY-MM-DDTHH:MM:SS|2023-11-30T18:54:43Z|
 |Type|type|substring of the topic taxonomy including root to version|✅|\{root\}/\{version\}|demographics/patient/death/new/v1.0.0|
